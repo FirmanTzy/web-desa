@@ -1,0 +1,25 @@
+{
+  "name": "kunjorowesi-village-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portal Desa Kunjorowesi dengan dashboard admin berita dan agenda",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "admin:create": "node create-admin.js",
+    "admin:reset": "node create-admin.js --reset"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "better-sqlite3": "^12.2.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "express-session": "^1.18.2",
+    "helmet": "^8.1.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true
+  }
+}

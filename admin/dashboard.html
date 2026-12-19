@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183d2d">
+  <title>Dashboard Admin — Desa Kunjorowesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body class="dashboard-page">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="/">
+        <span class="admin-brand-mark" aria-hidden="true">K</span>
+        <span><strong>DESA KUNJOROWESI</strong><small>Panel Administrasi</small></span>
+      </a>
+      <span class="sidebar-label">MENU</span>
+      <nav class="admin-nav" aria-label="Navigasi dashboard">
+        <a class="admin-nav-link active" href="#ringkasan"><span aria-hidden="true">▦</span> Ringkasan</a>
+        <a class="admin-nav-link" href="#kelola-berita"><span aria-hidden="true">▤</span> Berita &amp; Agenda</a>
+      </nav>
+      <a class="sidebar-public-link" href="/" target="_blank" rel="noopener noreferrer">↗ &nbsp; Lihat situs publik</a>
+      <div class="sidebar-location">Kecamatan Ngoro<br>Kabupaten Mojokerto</div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <span class="topbar-context">Portal Desa <span>/</span> Admin</span>
+        <div class="topbar-user">
+          <span class="admin-avatar" aria-hidden="true">A</span>
+          <span id="adminUsername" class="topbar-username">Admin</span>
+          <button class="theme-toggle admin-theme-toggle" type="button" data-theme-toggle aria-label="Aktifkan mode gelap" title="Aktifkan mode gelap" aria-pressed="false"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg></button>
+          <button id="logoutButton" class="admin-button admin-button-quiet" type="button">Keluar</button>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <section id="ringkasan" class="admin-welcome">
+          <div>
+            <span class="admin-eyebrow">Ruang kerja desa</span>
+            <h1>Dashboard admin</h1>
+            <p>Kelola kabar dan agenda agar informasi warga selalu terbaru.</p>
+          </div>
+          <a class="admin-button admin-button-primary" href="#kelola-berita">Tulis berita <span aria-hidden="true">＋</span></a>
+        </section>
+
+        <p id="dashboardMessage" class="dashboard-message" role="status" aria-live="polite"></p>
+
+        <section class="admin-stat-grid" aria-label="Ringkasan konten">
+          <article class="admin-stat-card">
+            <span class="stat-icon" aria-hidden="true">▤</span>
+            <span class="stat-label">Berita &amp; agenda</span>
+            <strong id="newsCount" class="stat-value">—</strong>
+            <small>Konten yang tampil di halaman publik</small>
+          </article>
+          <article class="admin-stat-card admin-stat-highlight">
+            <span class="stat-icon" aria-hidden="true">◷</span>
+            <span class="stat-label">Pembaruan terakhir</span>
+            <strong id="latestUpdate" class="stat-latest">Belum ada konten</strong>
+            <small>Disimpan otomatis ke database desa</small>
+          </article>
+        </section>
+
+        <section id="kelola-berita" class="admin-workspace">
+          <article class="admin-panel admin-editor">
+            <div class="panel-heading">
+              <div>
+                <span class="admin-eyebrow">Penerbitan konten</span>
+                <h2 id="formTitle">Tulis berita atau agenda</h2>
+              </div>
+              <span class="panel-step">01</span>
+            </div>
+            <p class="panel-description">Konten yang disimpan akan langsung tersedia di halaman Berita &amp; Galeri.</p>
+            <form id="newsForm" class="admin-form">
+              <label for="newsTitle">Judul</label>
+              <input id="newsTitle" name="title" type="text" minlength="4" maxlength="120" placeholder="Contoh: Gotong royong lingkungan desa" required>
+
+              <label for="newsCategory">Kategori</label>
+              <select id="newsCategory" name="category" required>
+                <option value="Kabar Desa">Kabar Desa</option>
+                <option value="Agenda">Agenda</option>
+                <option value="Wisata">Wisata</option>
+                <option value="Kegiatan Warga">Kegiatan Warga</option>
+              </select>
+
+              <label for="newsSummary">Ringkasan</label>
+              <textarea id="newsSummary" name="summary" rows="5" minlength="10" maxlength="600" placeholder="Tuliskan informasi singkat yang perlu diketahui warga..." required></textarea>
+              <small class="field-hint">10–600 karakter. Konten langsung dipublikasikan.</small>
+
+              <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+              <div class="form-actions">
+                <button id="saveNewsButton" class="admin-button admin-button-primary" type="submit">Terbitkan berita</button>
+                <button id="cancelEditButton" class="admin-button admin-button-secondary" type="button" hidden>Batalkan ubah</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="admin-panel admin-news-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="admin-eyebrow">Arsip publik</span>
+                <h2>Berita &amp; agenda</h2>
+              </div>
+              <span id="newsListCount" class="list-count">0 konten</span>
+            </div>
+            <div id="newsList" class="admin-news-list" aria-live="polite">
+              <p class="admin-empty-state">Memuat berita...</p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="/admin/assets/dashboard.js" defer></script>
+</body>
+</html>

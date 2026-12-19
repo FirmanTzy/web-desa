@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183d2d">
+  <title>Masuk Admin — Desa Kunjorowesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body class="login-page">
+  <main class="login-layout">
+    <section class="login-story">
+      <a class="admin-brand" href="/">
+        <span class="admin-brand-mark" aria-hidden="true">K</span>
+        <span><strong>DESA KUNJOROWESI</strong><small>Portal Administrasi</small></span>
+      </a>
+      <div class="login-story-copy">
+        <span class="admin-eyebrow">Area pengelola</span>
+        <h1>Informasi desa, dikelola bersama.</h1>
+        <p>Gunakan panel admin untuk memperbarui berita dan agenda Desa Kunjorowesi.</p>
+      </div>
+      <div class="login-story-footer">Kecamatan Ngoro · Kabupaten Mojokerto</div>
+    </section>
+
+    <section class="login-panel" aria-labelledby="loginTitle">
+      <div class="login-top-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Aktifkan mode gelap" title="Aktifkan mode gelap" aria-pressed="false"><svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg><svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg></button>
+        <a class="login-back-link" href="/">← Kembali ke situs desa</a>
+      </div>
+      <div class="login-form-wrap">
+        <span class="admin-eyebrow">Selamat datang kembali</span>
+        <h2 id="loginTitle">Masuk ke dashboard</h2>
+        <p class="login-intro">Masukkan akun admin untuk melanjutkan.</p>
+        <form id="loginForm" class="admin-form">
+          <label for="username">Nama pengguna</label>
+          <input id="username" name="username" type="text" autocomplete="username" required maxlength="32" autofocus>
+          <label for="password">Kata sandi</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+          <p id="loginMessage" class="form-message" role="alert" aria-live="polite"></p>
+          <button id="loginButton" class="admin-button admin-button-primary" type="submit">Masuk dengan aman <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="login-security-note"><span aria-hidden="true">🔒</span> Sesi admin dilindungi dan akan berakhir setelah 8 jam.</p>
+      </div>
+    </section>
+  </main>
+  <script src="/admin/assets/login.js" defer></script>
+</body>
+</html>
